@@ -1,0 +1,345 @@
+/* 3. Diseño Específico: Paleta de colores y Tipografía */
+
+:root {
+    --primary-color: #2C3E50; /* Azul Oscuro */
+    --secondary-color: #18BC9C; /* Verde Turquesa */
+    --accent-color: #F39C12; /* Naranja/Ámbar */
+    --white: #fff;
+    --light-gray: #f8f9fa;
+    --font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--primary-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* 4. Funcionalidades: Scroll Suave (Bootstrap 5 ya lo maneja con su JS, pero este es el fallback CSS) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 2. Estructura Obligatoria: Menú fijo superior responsivo */
+.navbar {
+    background-color: var(--primary-color);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.0625em;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--white) !important;
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+/* 2. Sección Inicio: Banner e Imagen Destacada */
+.masthead {
+    padding-top: calc(104px + 6rem); /* Altura del navbar + padding superior */
+    padding-bottom: 6rem;
+    text-align: center;
+    color: var(--white);
+    /* Imagen destacada: https://images.unsplash.com/photo-1583337130417-3346a1be7dee */
+    background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee');
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+}
+
+/* Oscurecer un poco la imagen para que el texto se lea mejor */
+.masthead::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    z-index: 0;
+}
+
+.masthead > .container {
+    position: relative;
+    z-index: 1; 
+}
+
+.masthead-heading {
+    font-size: 4rem;
+    line-height: 4rem;
+    margin-bottom: 2rem;
+    /* Tipografía: Arial con jerarquía clara */
+    font-family: var(--font-family);
+}
+
+.masthead-subheading {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 4rem;
+}
+
+/* 3. Diseño Específico: Botones CTA */
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* 3. Efectos hover en botones */
+.btn-primary:hover {
+    background-color: #15a484; /* Tono más oscuro de secondary */
+    border-color: #15a484;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-xl {
+    padding: 1.5rem 3rem;
+    font-size: 1.25rem;
+}
+
+/* 2. Sección Servicios (Cards) */
+.page-section {
+    padding: 8rem 0;
+}
+
+.section-heading {
+    font-size: 2.5rem;
+}
+
+.service-card {
+    transition: all 0.3s ease;
+    border: none;
+    overflow: hidden;
+    /* 3. Sombras en cards */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Efectos hover en tarjetas */
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+    height: 200px;
+    /* 3. Imágenes responsive con object-fit: cover */
+    object-fit: cover; 
+    width: 100%;
+}
+
+.icon-bg-primary {
+    color: var(--primary-color);
+}
+.icon-bg-secondary {
+    color: var(--secondary-color);
+}
+.icon-bg-accent {
+    color: var(--accent-color);
+}
+
+
+/* 2. Sección Equipo (Perfiles) */
+.team-member {
+    text-align: center;
+    border: none;
+}
+
+.team-member img {
+    margin-top: -50px; /* Para que la imagen quede un poco fuera del card */
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 7px solid var(--white);
+    transition: all 0.3s ease;
+}
+
+.team-member:hover img {
+    border-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* 2. Sección Clientes (Carrusel de Testimonios) */
+.testimonial-card {
+    /* 3. Sombras en cards */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+}
+
+/* Borde Animado Arcoíris (Simulación con CSS puro y animación) */
+@keyframes rainbow-border {
+    0% { border-color: red; }
+    16% { border-color: orange; }
+    33% { border-color: yellow; }
+    50% { border-color: green; }
+    66% { border-color: blue; }
+    83% { border-color: indigo; }
+    100% { border-color: violet; }
+}
+
+.testimonial-card {
+    animation: rainbow-border-static 10s infinite linear; /* Usamos una animación lenta para el "efecto" */
+    border-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet) 1;
+    border-width: 3px;
+    border-style: solid;
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+
+/* Animación de Latido del Corazón para la imagen del cliente */
+@keyframes heart-beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.heart-beat-animation {
+    animation: heart-beat 1.5s infinite ease-in-out;
+}
+
+/* Controladores del Carrusel (Avanzar/Retroceder) */
+.carousel-control-prev, .carousel-control-next {
+    width: 5%; /* Más delgado */
+    opacity: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--primary-color); 
+    height: 40px; 
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+    background-color: var(--accent-color);
+}
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+
+/* 2. Sección Contacto */
+.contact-info-card {
+    background-color: var(--white);
+    border: none;
+    /* 3. Sombras en cards */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* 4. Animación al hacer hover en tarjeta de contacto */
+.contact-info-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.phone-number-lg {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.btn-whatsapp {
+    background-color: #25d366; /* Color oficial de WhatsApp */
+    border-color: #25d366;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1da851;
+    border-color: #1da851;
+}
+
+/* Formulario */
+#contactForm .form-control {
+    border-radius: 0.3rem;
+    /* 3. Sombras en formulario */
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+#contactForm .form-group-textarea {
+    height: 100%;
+}
+
+#contactForm textarea {
+    min-height: 150px;
+}
+
+/* 2. Footer */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-social {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-social:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.text-lg-end {
+    text-align: right !important;
+}
+
+/* 4. Media queries para responsividad */
+@media (max-width: 991.98px) {
+    .text-lg-end {
+        text-align: center !important;
+    }
+    .footer .col-lg-8 {
+        margin-top: 15px;
+    }
+    .masthead-heading {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+    /* Ajuste para carrusel en móviles (muestra 1 card) */
+    .carousel-item > .row > [class*='col-'] {
+        display: none;
+    }
+    .carousel-item.active > .row > .col-md-6:first-child,
+    .carousel-item.active > .row > .col-lg-3:first-child {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 80%; /* Para que no ocupe todo el ancho */
+    }
+    /* Mover los controles al centro en móvil para mejor accesibilidad */
+    .carousel-control-prev, .carousel-control-next {
+        top: 60%;
+    }
+}
